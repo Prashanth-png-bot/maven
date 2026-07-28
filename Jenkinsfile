@@ -7,7 +7,7 @@ pipeline
         {
         steps
             {
-            git 'https://github.com/Prashanth-png-bot/maven.git'
+                git 'https://github.com/Prashanth-png-bot/maven.git'
             }
         }
         stage('continuousbuild')
@@ -17,7 +17,7 @@ pipeline
                 sh 'mvn package'
             }
         }
-        stage('continuousdeployment')
+         stage('continuousdeployment')
         {
             steps
             {
@@ -28,8 +28,8 @@ pipeline
         {
             steps
             {
-                git 'https://github.com/Prashanth-png-bot/FunctionalTesting.git'
-                sh 'java -jar /var/lib/jenkins/workspace/Declarativepipeline1/testing.jar'
+                git 'https://github.com/Prashanth-png-bot/functionaltesting.git'
+                sh 'java -jar /var/lib/jenkins/workspace/Declarativepipeline/testing.jar'
             }
         }
         stage('continuousdeliver')
