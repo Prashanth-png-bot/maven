@@ -1,60 +1,42 @@
-@Library('mylibrary')_
-
-
 pipeline
-{
+{ 
     agent any
     stages
     {
-        stage('Download_Master')
+        stage('continuousdownload')
         {
-            steps
+        steps
             {
-                script
-                {
-                    cicd.gitDownload("maven")
-                }
+            git 'https://github.com/Prashanth-png-bot/maven.git'
             }
         }
-        stage('Build_Master')
+        stage('continuousbuild')
         {
             steps
             {
-                script
-                {
-                    cicd.buildArtifact()
-                }
+                sh 'mvn package'
             }
         }
-        stage('Deployment_Master')
+        stage('continuousdeployment')
         {
             steps
             {
-                script
-                {
-                    cicd.deployTomcat("DeclarativePipelinewithSharedLibraries","172.31.31.19","myapp")
-                }
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '128aa12b-8ed2-4462-a0c8-b987388278ca', path: '', url: 'http://172.31.31.209:8080')], contextPath: 'testapp', war: '**/*.war'
             }
         }
-        stage('Testing_Master')
+        stage('continuoustesting')
         {
             steps
             {
-                script
-                {
-                    cicd.gitDownload("FunctionalTesting")
-                    cicd.executeSelenium("DeclarativePipelinewithSharedLibraries")
-                }
+                git 'https://github.com/Prashanth-png-bot/FunctionalTesting.git'
+                sh 'java -jar /var/lib/jenkins/workspace/Declarativepipeline1/testing.jar'
             }
         }
-        stage('Delivery_Master')
+        stage('continuousdeliver')
         {
             steps
             {
-                script
-                {
-                    cicd.deployTomcat("DeclarativePipelinewithSharedLibraries","172.31.25.180","myprodapp")
-                }
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '128aa12b-8ed2-4462-a0c8-b987388278ca', path: '', url: 'http://172.31.30.148:8080')], contextPath: 'prodapp', war: '**/*.war'
             }
         }
     }
