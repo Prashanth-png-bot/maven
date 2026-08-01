@@ -21,7 +21,7 @@ pipeline
         {
             steps
             {
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '128aa12b-8ed2-4462-a0c8-b987388278ca', path: '', url: 'http://172.31.31.209:8080')], contextPath: 'testapp', war: '**/*.war'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '949cb094-d62f-4a09-add6-4ee531d69098', path: '', url: 'http://172.31.23.4:8080')], contextPath: 'testapp', war: '**/*.war'
             }
         }
         stage('continuoustesting')
@@ -29,14 +29,14 @@ pipeline
             steps
             {
                 git 'https://github.com/Prashanth-png-bot/functionaltesting.git'
-                sh 'java -jar /var/lib/jenkins/workspace/Declarativepipeline/testing.jar'
+                sh 'java -jar /var/lib/jenkins/workspace/Declarativepipeline1/testing.jar'
             }
         }
         stage('continuousdeliver')
         {
             steps
             {
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '128aa12b-8ed2-4462-a0c8-b987388278ca', path: '', url: 'http://172.31.30.148:8080')], contextPath: 'prodapp', war: '**/*.war'
+              deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '949cb094-d62f-4a09-add6-4ee531d69098', path: '', url: 'http://172.31.23.4:8080')], contextPath: 'test', war: '**/*.war'
             }
         }
     }
